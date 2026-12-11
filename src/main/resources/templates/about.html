@@ -1,1 +1,37 @@
-<!DOCTYPE html><html lang="ru" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments :: head('Об авторе')}"></head><body class="app"><header th:replace="~{fragments :: nav}"></header><main id="content" class="container"><h1>Об авторе</h1><p>Информацию об авторе, группе, контактах и датах разработки необходимо заполнить перед сдачей проекта.</p></main></body></html>
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Об авторе')}"></head>
+<body class="app">
+<header th:replace="~{fragments :: nav}"></header>
+<main id="content" class="container container--narrow">
+    <article class="card">
+        <h1>Об авторе</h1>
+        <p><strong>Воробьев Алексей Николаевич</strong></p>
+        <p>Группа ТРПО24-4, Финансовый университет при Правительстве Российской Федерации</p>
+        <p>
+            Связь со мной — <a href="https://github.com/AlekseyVorobev7">AlekseyVorobev7 на GitHub</a>.
+        </p>
+        <p>
+            Срок работы над курсовой —
+            <time datetime="2026-11-10">10 ноября</time> —
+            <time datetime="2026-12-11">11 декабря 2026 года</time>.
+        </p>
+
+        <h2>Опыт работы с технологиями</h2>
+        <p>
+            В курсовой работе я разработал реестр судебных дел на Java и Spring Boot.
+            Для хранения данных использовал PostgreSQL и JPA, для веб-страниц — Thymeleaf.
+            Настроил разграничение доступа через Spring Security и проверил основные сценарии с помощью JUnit.
+        </p>
+
+        <h2>Другие проекты</h2>
+        <ul>
+            <li>Разработал <a href="https://ceh40.ru/">Ceh40.ru</a>.</li>
+            <li>Разработал <a href="https://casebridge.ru/">CaseBridge.ru</a>.</li>
+            <li>Разрабатываю десктопную версию Кампуса.</li>
+            <li>Разрабатываю систему на основе агентов для автоматического создания парсеров сайтов вузов.</li>
+        </ul>
+    </article>
+</main>
+</body>
+</html>
