@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Календарь заседаний')}"></head>
+<body class="app"><header th:replace="~{fragments :: nav}"></header>
+<main id="content" class="container calendar-page">
+ <div class="page-head"><div><h1>Календарь заседаний</h1><p class="muted">Планирование по судьям и залам</p></div><a class="btn btn--ghost" th:href="@{/cases}">Реестр дел</a></div>
+ <section class="calendar-panel">
+ <form class="calendar-toolbar" th:action="@{/calendar}" method="get">
+  <label>Месяц<input type="month" name="month" th:value="${month}" min="1900-01" max="2100-12"></label>
+  <label>Судья<input name="judge" th:value="${judge}" placeholder="Фамилия судьи"></label>
+  <label>Зал<input name="room" th:value="${room}" placeholder="Номер зала"></label>
+  <button class="btn btn--primary">Показать</button><a th:href="@{/calendar}">Сбросить</a>
+ </form>
+ <div class="calendar-month-head"><h2 th:text="${monthLabel}"></h2><div><a class="btn btn--ghost btn--sm" th:href="@{/calendar(month=${previousMonth},judge=${judge},room=${room})}" aria-label="Предыдущий месяц">←</a><a class="btn btn--ghost btn--sm" th:href="@{/calendar(month=${nextMonth},judge=${judge},room=${room})}" aria-label="Следующий месяц">→</a></div></div>
+ <p class="calendar-note">Заседаний за месяц: <span th:text="${total}"></span>. Для назначения откройте нужное дело.</p>
+ <div class="calendar-scroll"><div class="calendar-grid">
+  <div class="calendar-weekday" th:each="name : ${ {'Пн','Вт','Ср','Чт','Пт','Сб','Вс'} }" th:text="${name}"></div>
+  <section class="calendar-cell" th:each="day : ${days}" th:classappend="${!day.currentMonth ? 'calendar-muted' : ''}">
+   <time th:datetime="${day.date}" th:text="${day.date.dayOfMonth}" th:classappend="${day.today ? 'calendar-today' : ''}"></time>
+   <a class="calendar-event" th:each="h : ${day.hearings}" th:href="@{/cases/{id}(id=${h.courtCase.id})}">
+    <strong th:text="${#temporals.format(h.startsAt,'HH:mm')}"></strong><span th:text="${h.courtCase.caseNumber}"></span>
+    <small th:text="'Зал: ' + ${h.room ?: '—'}"></small><small th:text="${h.courtCase.judge ?: 'Судья не указан'}"></small>
+   </a>
+  </section>
+ </div></div>
+ <p th:if="${total == 0}" class="empty">На выбранный месяц заседаний нет. Измените месяц или фильтры.</p>
+</section>
+</main></body></html>

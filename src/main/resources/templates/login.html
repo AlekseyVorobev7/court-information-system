@@ -2,8 +2,8 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ru">
 <head th:replace="~{fragments :: head('Вход')}"></head>
 <body class="auth">
-<main class="card auth__card">
-    <h1>Fun Student</h1>
+<main class="card auth__card"><a class="brand" th:href="@{/}"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Судебный кабинет</a>
+    <h1>Вход в систему</h1>
     <p class="muted">Войдите, чтобы продолжить</p>
 
     <div th:if="${param.error}" class="alert alert--err">Неверный email или пароль</div>
@@ -18,6 +18,8 @@
         </label>
         <button type="submit" class="btn btn--primary btn--block">Войти</button>
     </form>
-</main>
+    <p>Нет учётной записи? <a th:href="@{/register}">Зарегистрироваться</a></p>
+    <div th:if="${param.registered}" class="alert alert--ok">Регистрация завершена. Теперь войдите.</div>
+<a class="auth-back" th:href="@{/}">← На главную</a></main>
 </body>
 </html>

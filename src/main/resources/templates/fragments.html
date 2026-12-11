@@ -1,33 +1,24 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="ru">
 <head th:fragment="head(title)">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:text="${title} + ' · Fun Student'">Fun Student</title>
-    <link rel="stylesheet" th:href="@{/css/app.css}">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="${title} + ' · Судебный кабинет'">Судебный кабинет</title>
+<link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <body>
-
 <header th:fragment="nav" class="topbar">
-    <div class="topbar__inner">
-        <a class="brand" th:href="@{/}">Fun&nbsp;Student</a>
-        <nav class="nav">
-            <a th:if="${canViewStudents}" th:href="@{/students}">Студенты</a>
-            <a th:if="${isSuperAdmin}" th:href="@{/users}">Пользователи</a>
-        </nav>
-        <div class="who" th:if="${currentUser}">
-            <span th:text="${currentUser}">user@example.com</span>
-            <form th:action="@{/logout}" method="post">
-                <button type="submit" class="btn btn--ghost btn--sm">Выйти</button>
-            </form>
-        </div>
-    </div>
-</header>
-
-<div th:fragment="flash">
-    <div th:if="${success}" class="alert alert--ok" th:text="${success}"></div>
-    <div th:if="${error}" class="alert alert--err" th:text="${error}"></div>
+<a class="skip-link" href="#content">Перейти к содержанию</a>
+<div class="topbar__inner">
+<a class="brand" th:href="@{/}"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Судебный кабинет</a>
+<nav class="nav" aria-label="Разделы кабинета">
+<a th:href="@{/cases}" th:classappend="${currentPath != null and #strings.startsWith(currentPath,'/cases') and currentPath != '/cases/statistics' ? 'active' : ''}" th:attr="aria-current=${currentPath != null and #strings.startsWith(currentPath,'/cases') and currentPath != '/cases/statistics' ? 'page' : null}">Дела</a>
+<a th:href="@{/calendar}" th:classappend="${currentPath == '/calendar' ? 'active' : ''}" th:attr="aria-current=${currentPath == '/calendar' ? 'page' : null}">Календарь</a>
+<a th:href="@{/cases/statistics}" th:classappend="${currentPath == '/cases/statistics' ? 'active' : ''}">Статистика</a>
+<a th:if="${isAdmin}" th:href="@{/users}" th:classappend="${currentPath != null and #strings.startsWith(currentPath,'/users') ? 'active' : ''}">Пользователи</a>
+<a th:href="@{/about}" th:classappend="${currentPath == '/about' ? 'active' : ''}">Об авторе</a>
+</nav>
+<div class="who" th:if="${currentUser}"><span class="user-caption" th:text="${currentUser}"></span><form th:action="@{/logout}" method="post"><button class="btn btn--ghost btn--sm">Выйти</button></form></div>
 </div>
-
-</body>
-</html>
+</header>
+<div th:fragment="flash" class="flash-messages"><div th:if="${success}" class="alert alert--ok" role="status" th:text="${success}"></div><div th:if="${error}" class="alert alert--err" role="alert" th:text="${error}"></div></div>
+</body></html>

@@ -31,3 +31,23 @@ build/
 
 ### VS Code ###
 .vscode/
+
+/demo-data/
+/target/
+
+/app.log
+/.app.pid
+
+/backups/
+
+# Local reports, credentials and runtime data
+/output/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store
+*.log

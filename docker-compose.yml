@@ -1,17 +1,17 @@
 services:
   postgres:
     image: postgres:17-alpine
-    container_name: fun-student-postgres
+    container_name: court-postgres
     environment:
-      POSTGRES_DB: students_db
+      POSTGRES_DB: court_db
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     ports:
-      - "5433:5432"
+      - "55433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d students_db"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d court_db"]
       interval: 5s
       timeout: 3s
       retries: 10

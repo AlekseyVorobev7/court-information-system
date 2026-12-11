@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Карточка дела')}"></head>
+<body class="app"><header th:replace="~{fragments :: nav}"></header>
+<main id="content" class="container">
+ <a class="back" th:href="@{/cases}">← Судебные дела</a>
+ <div th:replace="~{fragments :: flash}"></div>
+ <section class="case-detail-header">
+ <div class="section-head"><div><p class="muted" th:text="'Дело № ' + ${courtCase.caseNumber}"></p><h1 th:text="${courtCase.title}"></h1></div><span class="tag" th:text="${courtCase.status}"></span></div>
+ <dl class="props"><dt>Категория</dt><dd th:text="${courtCase.category}"></dd><dt>Судья</dt><dd th:text="${courtCase.judge ?: 'Не назначен'}"></dd><dt>Поступило</dt><dd th:text="${courtCase.receivedAt != null ? #temporals.format(courtCase.receivedAt,'dd.MM.yyyy') : 'Не указано'}"></dd></dl>
+ <p class="case-description" th:text="${courtCase.description}"></p>
+ <div class="row" th:if="${canEdit}"><a class="btn btn--primary" th:href="@{/cases/{id}/edit(id=${courtCase.id})}">Изменить дело</a><a class="btn btn--ghost" href="#new-hearing">Назначить заседание</a><form th:action="@{/cases/{id}/delete(id=${courtCase.id})}" method="post"><button class="btn btn--danger" onclick="return confirm('Удалить дело и его материалы?')">Удалить дело</button></form></div>
+ <p class="export-links">Выгрузка: <a th:href="@{/cases/{id}/export.json(id=${courtCase.id})}">JSON</a> · <a th:href="@{/cases/{id}/export.docx(id=${courtCase.id})}">DOCX</a> · <a th:href="@{/cases/{id}/export.pdf(id=${courtCase.id})}">PDF</a> · <a th:href="@{/cases/{id}/export.zip(id=${courtCase.id})}">ZIP с фото</a></p>
+ </section>
+ <section class="case-history"><div class="section-head"><h2>Движение дела</h2><span class="muted">История изменений</span></div>
+ <p th:if="${#lists.isEmpty(events)}" class="muted">История начнёт заполняться после следующего изменения. Старые события не восстанавливаются.</p>
+ <ol class="timeline"><li class="timeline-item" th:each="event : ${events}"><time th:text="${#temporals.format(event.occurredAt,'dd.MM.yyyy HH:mm')}"></time><div><h3 th:text="${event.title}"></h3><p th:text="${event.details}"></p><small class="muted" th:text="${event.actor}"></small></div></li></ol></section>
+ <section><div class="section-head"><h2>Заседания и стенограммы</h2><a th:href="@{/calendar}">Открыть календарь →</a></div>
+ <p th:if="${#lists.isEmpty(hearings)}" class="muted">Заседания пока не назначены.</p>
+ <article th:each="h : ${hearings}" class="card hearing-record"><div class="section-head"><h3 th:text="${#temporals.format(h.startsAt,'dd.MM.yyyy · HH:mm')}"></h3><span th:text="'Зал: ' + ${h.room ?: '—'}"></span></div><p th:if="${h.endsAt != null}" class="muted" th:text="'Окончание: ' + ${#temporals.format(h.endsAt,'HH:mm')}"></p><p th:if="${h.result}" th:text="'Результат: ' + ${h.result}"></p><details th:if="${h.transcript}"><summary>Стенограмма</summary><p class="transcript-text" th:text="${h.transcript}"></p></details><div class="row" th:if="${canEdit}"><a class="btn btn--ghost btn--sm" th:href="@{/cases/{id}/hearings/{hid}/edit(id=${courtCase.id},hid=${h.id})}">Изменить</a><form th:action="@{/cases/{id}/hearings/{hid}/delete(id=${courtCase.id},hid=${h.id})}" method="post"><button class="btn btn--danger btn--sm">Удалить заседание</button></form></div></article>
+ <form id="new-hearing" th:if="${canEdit}" th:action="@{/cases/{id}/hearings(id=${courtCase.id})}" method="post" class="card form"><h3>Назначить заседание</h3><label>Начало<input type="datetime-local" name="startsAt" required></label><label>Окончание<input type="datetime-local" name="endsAt"></label><p class="muted">Без окончания резервируется один час. Зал и судья проверяются на пересечения.</p><label>Зал<input name="room"></label><label>Результат<input name="result"></label><label>Стенограмма<textarea name="transcript" rows="8"></textarea></label><button class="btn btn--primary">Назначить</button></form>
+ </section>
+ <section><h2>Фотографии дела</h2><p th:if="${#lists.isEmpty(photos)}" class="muted">Фотографии не добавлены.</p><div class="photo-grid"><figure th:each="photo : ${photos}" class="case-photo"><a th:href="@{/cases/{id}/photos/{pid}(id=${courtCase.id},pid=${photo.id})}"><img th:src="@{/cases/{id}/photos/{pid}(id=${courtCase.id},pid=${photo.id})}" th:alt="${photo.description ?: 'Фотография из материалов дела'}"></a><figcaption th:text="${photo.description}"></figcaption><form th:if="${canEdit}" th:action="@{/cases/{id}/photos/{pid}/delete(id=${courtCase.id},pid=${photo.id})}" method="post"><button class="btn btn--danger btn--sm">Удалить фото</button></form></figure></div>
+ <form th:if="${canEdit}" th:action="@{/cases/{id}/photos(id=${courtCase.id})}" method="post" enctype="multipart/form-data" class="card form"><label>Фото<input type="file" name="file" accept="image/*" required></label><label>Описание<input name="description"></label><button class="btn btn--primary">Добавить фото</button></form></section>
+</main></body></html>

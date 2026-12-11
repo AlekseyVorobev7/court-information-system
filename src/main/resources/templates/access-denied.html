@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="ru">
 <head th:replace="~{fragments :: head('Нет доступа')}"></head>
-<body>
+<body class="app">
 <header th:replace="~{fragments :: nav}"></header>
-<main class="container container--narrow">
+<main id="content" class="container container--narrow">
     <div class="card">
         <h1>Нет доступа</h1>
         <p class="muted">У вашей роли нет прав на эту страницу.</p>

@@ -5,17 +5,36 @@ spring:
   main:
     allow-circular-references: true
   application:
-    name: student
+    name: court-information-system
   jpa:
-    hibernate.ddl-auto: update
+    hibernate.ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: court_schema
     open-in-view: false
+  flyway:
+    enabled: true
+    default-schema: court_schema
+    schemas: court_schema
+    locations: classpath:db/migration
+    baseline-on-migrate: ${FLYWAY_BASELINE_ON_MIGRATE:false}
+    baseline-version: 0
+    validate-on-migrate: true
+    clean-disabled: true
   thymeleaf:
     cache: false
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5433/students_db}
+    url: ${DB_URL:jdbc:postgresql://localhost:55433/court_db}
     username: ${DB_USERNAME:postgres}
     password: ${DB_PASSWORD:postgres}
-    hikari:
-      schema: students_schema
-      connection-init-sql: CREATE SCHEMA IF NOT EXISTS students_schema;
-      connection-timeout: 10000
+  sql:
+    init:
+      mode: never
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+
+springdoc:
+  packages-to-scan: com.example.court.controller

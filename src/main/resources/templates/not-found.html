@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="ru">
 <head th:replace="~{fragments :: head('Не найдено')}"></head>
-<body>
+<body class="app">
 <header th:replace="~{fragments :: nav}"></header>
-<main class="container container--narrow">
+<main id="content" class="container container--narrow">
     <div class="card">
         <h1>Не найдено</h1>
         <p class="muted" th:text="${message}">Запись не найдена</p>

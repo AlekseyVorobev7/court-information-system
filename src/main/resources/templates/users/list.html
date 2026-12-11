@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="ru">
 <head th:replace="~{fragments :: head('Пользователи')}"></head>
-<body>
+<body class="app">
 <header th:replace="~{fragments :: nav}"></header>
-<main class="container">
+<main id="content" class="container">
     <div class="page-head">
         <div>
             <h1>Пользователи</h1>
@@ -14,7 +14,7 @@
 
     <div th:replace="~{fragments :: flash}"></div>
 
-    <div class="card">
+    <div class="registry-panel">
         <table class="table">
             <thead>
             <tr><th>ID</th><th>Email</th><th>Роли</th><th></th></tr>
@@ -24,7 +24,7 @@
                 <td class="muted" th:text="${u.id}">1</td>
                 <td th:text="${u.email}">user@example.com</td>
                 <td><span th:each="r : ${u.roles}" class="tag" th:text="${r}">ADMIN</span></td>
-                <td class="actions">
+                <td class="actions"><a class="btn btn--ghost btn--sm" th:href="@{/users/{id}/edit(id=${u.id})}">Изменить</a>
                     <form th:unless="${u.email == currentUser}" th:action="@{/users/{id}/delete(id=${u.id})}" method="post"
                           onsubmit="return confirm('Удалить пользователя?')">
                         <button type="submit" class="btn btn--danger btn--sm">Удалить</button>

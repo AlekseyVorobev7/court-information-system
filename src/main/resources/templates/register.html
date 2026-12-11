@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Регистрация')}"></head>
+<body class="auth">
+<main class="card auth__card"><a class="brand" th:href="@{/}"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Судебный кабинет</a>
+    <h1>Регистрация</h1>
+    <p class="muted">После регистрации будет доступен просмотр дел.</p>
+    <div th:if="${error}" class="alert alert--err" th:text="${error}"></div>
+    <form th:action="@{/register}" method="post" class="form">
+        <label>Email <input type="email" name="email" th:value="${email}" required autocomplete="email"></label>
+        <label>Пароль <input type="password" name="password" minlength="8" required autocomplete="new-password"></label>
+        <label>Повторите пароль <input type="password" name="confirmPassword" minlength="8" required autocomplete="new-password"></label>
+        <button type="submit" class="btn btn--primary btn--block">Создать учётную запись</button>
+    </form>
+    <p><a th:href="@{/login}">Вернуться ко входу</a></p>
+<a class="auth-back" th:href="@{/}">← На главную</a></main>
+</body>
+</html>

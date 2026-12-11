@@ -1,0 +1,12 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:./demo-data/court;MODE=PostgreSQL;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    default-schema: COURT_SCHEMA
+    schemas: COURT_SCHEMA

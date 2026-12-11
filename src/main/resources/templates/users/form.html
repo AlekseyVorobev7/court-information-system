@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="ru">
 <head th:replace="~{fragments :: head('Новый пользователь')}"></head>
-<body>
+<body class="app">
 <header th:replace="~{fragments :: nav}"></header>
-<main class="container container--narrow">
+<main id="content" class="container container--narrow">
     <a th:href="@{/users}" class="back">← Все пользователи</a>
     <div th:replace="~{fragments :: flash}"></div>
     <div class="card">
